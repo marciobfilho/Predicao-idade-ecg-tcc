@@ -100,18 +100,19 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description='Gera sumário e divisões de dados para o TCC.') 
     parser.add_argument('file', help='Arquivo CSV de entrada.') 
-    parser.add_argument('--exam_id_col', default='N_exame', help='Coluna do ID do exame.') 
-    parser.add_argument('--age_col', default='Idade', help='Coluna da idade.') 
-    parser.add_argument('--patient_id_col', default='N_paciente_univoco', help='Coluna do ID do paciente.') 
+    parser.add_argument('--exam_id_col', default='exam_id', help='Coluna do ID do exame.') 
+    parser.add_argument('--age_col', default='age', help='Coluna da idade.') 
+    parser.add_argument('--patient_id_col', default='patient_id', help='Coluna do ID do paciente.') 
     parser.add_argument('--splits', default=[0.15, 0.05], nargs='*', type=float, help='Proporções dos splits.') 
     parser.add_argument('--splits_names', default=['Teste', 'Validação', 'Treino'], nargs='*', type=str) 
+    parser.add_argument('--sep', default=',', help='Separador do CSV (use ";" para exports do CODE original).') 
     parser.add_argument('--no_plot', action='store_true', help='Desativa gráficos.') 
 
     args, unk = parser.parse_known_args() 
     if unk: warnings.warn(f"Argumentos desconhecidos: {unk}")
 
-    # Carregamento do CSV com separador ponto-e-vírgula (padrão comum em exports brasileiros).
-    df = pd.read_csv(args.file, low_memory=False, sep=';') 
+    # Carregamento do CSV (vírgula no CODE-15; ponto-e-vírgula em exports brasileiros).
+    df = pd.read_csv(args.file, low_memory=False, sep=args.sep) 
     print(f"Total de registros: {len(df)}") 
     print(f"Total de pacientes únicos: {df[args.patient_id_col].nunique()}") 
 

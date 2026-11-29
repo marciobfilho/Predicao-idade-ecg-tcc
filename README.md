@@ -39,7 +39,7 @@ O pipeline de *Machine Learning* está organizado nos seguintes módulos:
 
 ## Acesso aos Dados
 Para reprodução dos experimentos, é necessário obter as coortes originais:
-1.  **CODE-15% (Test Set)**: [Zenodo DOI: 10.5281/zenodo.4916206](https://doi.org/10.5281/zenodo.4916206)
+1.  **CODE-15% (Treino/Validação)**: [Zenodo DOI: 10.5281/zenodo.4916206](https://doi.org/10.5281/zenodo.4916206)
 2.  **SaMi-Trop (Validação Externa)**: [Zenodo DOI: 10.5281/zenodo.4905618](https://doi.org/10.5281/zenodo.4905618)
 
 ---
@@ -58,7 +58,13 @@ Para reprodução dos experimentos, é necessário obter as coortes originais:
 
 3.  **Treinamento do Modelo:**
     ```bash
-    python train.py --cuda --epochs 70 caminho/para/sinais.hdf5 caminho/para/labels.csv
+    python train.py --cuda --epochs 70 caminho/para/exams_part0.hdf5 caminho/para/exams.csv
+    ```
+    As idades do CSV são associadas a cada traçado pelo `exam_id` (dataset `exam_id` do HDF5 e coluna `exam_id` do CSV). A validação é sorteada por paciente (`--valid_frac`, padrão 10%).
+
+4.  **Inferência:**
+    ```bash
+    python evaluate_.py model/ caminho/para/exams_part1.hdf5 --output predicted_age.csv
     ```
 
 ---
