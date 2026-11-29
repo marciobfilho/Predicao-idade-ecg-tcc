@@ -17,7 +17,7 @@ pandas>=0.22
 h5py>=2.8
 
 # Framework de Deep Learning para construção e treino da ResNet1d
-pytorch>=1.2
+torch>=1.2
 
 # Barras de progresso para monitoramento dos loops de treino e avaliação
 tqdm>=4.26

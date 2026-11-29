@@ -3,7 +3,7 @@
 # AUTOR: Marcio Jose Gomes Bastos Filho
 # DESCRICAO: Script de Avaliação e Inferência. Carrega um modelo pré-treinado 
 #            e gera predições de idade para um dataset de ECGs em formato HDF5.
-# DEPENDENCIAS: torch, h5py, pandas, numpy, tqdm, resnet_marcio.py
+# DEPENDENCIAS: torch, h5py, pandas, numpy, tqdm, resnet.py
 # INSTRUCOES: Executar via terminal passando a pasta do modelo e o arquivo HDF5.
 #             Ex: python evaluate_.py ./model/ ./dados/test_ECG.hdf5 --output resultados.csv
 # ==============================================================================
@@ -12,7 +12,7 @@
 # IMPORTACAO DE MODULOS
 # =======================
 
-from resnet_marcio import ResNet1d # Importo a arquitetura ResNet1d definida no arquivo resnet_marcio.
+from resnet import ResNet1d # Importo a arquitetura ResNet1d definida no arquivo resnet.py.
 import tqdm # Uso tqdm para mostrar a barra de progresso durante os loops de inferência.
 import h5py # Uso h5py para abrir e manipular arquivos HDF5 de forma eficiente.
 import torch # Importo o PyTorch para lidar com tensores e execução na GPU.
@@ -48,7 +48,7 @@ if __name__ == "__main__":
     parser.add_argument('--traces_dset', default='tracings', help='Nome do dataset de sinais no HDF5.')
 
     # Nome do dataset interno do HDF5 onde estão os identificadores únicos (opcional).
-    parser.add_argument('--ids_dset', help='Nome do dataset de IDs no HDF5.')
+    parser.add_argument('--ids_dset', default='exam_id', help='Nome do dataset de IDs no HDF5 (ignorado se não existir).')
 
     # Processo os argumentos fornecidos pelo usuário.
     args, unk = parser.parse_known_args() 
@@ -104,8 +104,8 @@ if __name__ == "__main__":
     n_total = len(traces) # Quantidade total de exames a serem processados.
 
     # Gestão de Identificadores: uso os IDs do arquivo ou crio uma sequência numérica.
-    if args.ids_dset:
-        ids = ff[args.ids_dset] 
+    if args.ids_dset and args.ids_dset in ff:
+        ids = ff[args.ids_dset][:] 
     else:
         ids = range(n_total) 
 
